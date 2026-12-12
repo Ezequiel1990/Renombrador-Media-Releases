@@ -1,0 +1,63 @@
+RENOMBRADOR MEDIA 1.0.0
+Windows 10/11 de 64 bits con .NET Framework 4.8 o posterior.
+
+INSTALACIÓN
+Abrí RenombradorMedia-Setup.exe y pulsá Instalar. Se instala para tu usuario
+en %LOCALAPPDATA%\Programs\RenombradorMedia, con iconos en Escritorio e Inicio.
+No requiere Python ni permisos de administrador. Si falta .NET Framework 4.8,
+instalalo desde Microsoft: https://dotnet.microsoft.com/download/dotnet-framework/net48
+
+USO
+1. Elegí la carpeta de fotos y videos.
+2. Escribí el nombre inicial, por ejemplo Vacaciones.
+3. Elegí si incluir subcarpetas y si limpiar sus nombres.
+4. Generá la vista previa y revisá los nombres finales.
+5. Pulsá Aplicar cambios y confirmá.
+
+Fotos: Vacaciones_photo001.jpg, Vacaciones_photo002.png, etc.
+Videos: Vacaciones_video001.mp4, Vacaciones_video002.mkv, etc.
+La numeración comienza en 001 por carpeta y por tipo; orden alfabético.
+Formatos: jpg, jpeg, png, webp; mp4, mkv, mov, avi, ts.
+El formato y contenido de los archivos no se convierten ni se editan.
+No se renombra la carpeta elegida como origen. La limpieza es opcional.
+La limpieza de subcarpetas reproduce el script: elimina @usuarios, telegram,
+join, premiumstash, corchetes, paréntesis y caracteres fuera del alfabeto
+ASCII; convierte espacios y guiones en guiones bajos. Puede eliminar tildes.
+Si no se incluyen subcarpetas, la limpieza de sus nombres se desactiva.
+No se recorren enlaces, junctions ni archivos marcados como reparse points.
+Esto incluye algunos archivos de OneDrive bajo demanda: usá una copia local
+sin esa marca si no aparecen. Los errores de acceso detienen la vista previa.
+Las rutas finales tienen un límite de 240 caracteres; el prefijo, 120.
+
+DESHACER Y RECUPERACIÓN
+Deshacer último restaura la operación más reciente, aunque cierres la app.
+Se conservan las operaciones anteriores para deshacerlas en orden inverso.
+Los registros se guardan en %LOCALAPPDATA%\RenombradorMedia\History.
+Cada movimiento queda registrado antes de ejecutarse. Ante un error se intenta
+restaurar lo ya renombrado. Una interrupción puede dejar nombres .rm_...
+temporales: volvé a abrir la app y usá Deshacer último. No borres los registros.
+No modifiques ni muevas los archivos mientras renombrás o antes de deshacer.
+Se comprueban tamaño, fechas de creación y modificación; si un archivo cambió
+o aparece un nombre ocupado, la recuperación se detiene sin sobrescribirlo.
+Una recuperación puede quedar parcial: resolvé el conflicto y reintentá.
+Los registros son JSON e incluyen rutas originales y finales; no los publiques.
+
+ACTUALIZACIONES
+Al abrir, consulta la última release estable del repositorio público:
+https://github.com/Ezequiel1990/Renombrador-Media-Releases
+Por defecto descarga e instala nuevas versiones cuando la app está libre y
+reinicia la aplicación. Podés desactivarlo desde Configuración, o buscar
+actualizaciones manualmente. Requiere conexión a Internet.
+No envía nombres ni contenido de tus medios; GitHub recibe las consultas de
+versión y las descargas. Los registros y preferencias se conservan.
+Cada release debe incluir RenombradorMedia-Setup.exe y su digest SHA-256 de
+GitHub o RenombradorMedia-Setup.exe.sha256. La descarga se valida antes de abrirla.
+El instalador reemplaza los binarios y conserva una copia hasta completar.
+
+DESINSTALACIÓN
+Usá Configuración de Windows > Aplicaciones > Renombrador Media > Desinstalar.
+Se conservan los registros y las preferencias para una futura reinstalación.
+
+El ejecutable no tiene firma digital comercial. Windows puede mostrar una
+advertencia de editor desconocido. Distribuí siempre el instalador original
+desde el repositorio indicado y verificá su SHA-256.
